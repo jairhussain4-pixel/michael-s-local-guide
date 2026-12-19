@@ -127,9 +127,6 @@ function OfferPage() {
         {/* Vertical 9:16 VSL Player (local MP4 or optional VTurb embed from config.js) */}
         <VslPlayer />
 
-        {/* First Seeds of Faith block right after VSL */}
-        <SeedsGrid heading={chooseHeading} />
-
         {/* What you receive + Faith & Abundance Blueprint + Badges + 7-day Guarantee */}
         <section>
           <div className="ttt-info">
@@ -187,7 +184,7 @@ function OfferPage() {
           you <b>ignore this message of choice</b>.
         </section>
 
-        {/* Second Seeds of Faith block after WARNING */}
+        {/* Seeds of Faith block after WARNING */}
         <SeedsGrid heading={chooseHeading} />
 
         {/* Footer */}

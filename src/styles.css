@@ -761,7 +761,7 @@ html.kb-open .ttt-scrim-bottom {
 
 /* VSL Player (9:16 vertical, clean, no download button) */
 .ttt-vsl-box {
-  margin: 22px auto 12px;
+  margin: 22px auto 0;
   width: 100%;
   max-width: 400px;
 }
@@ -927,7 +927,7 @@ html.kb-open .ttt-scrim-bottom {
 /* Product info / badges / guarantee */
 .ttt-info {
   max-width: 640px;
-  margin: 34px auto 18px;
+  margin: 28px auto 18px;
   font-size: 20px;
   line-height: 1.55;
   color: #fff7e6;
