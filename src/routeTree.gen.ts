@@ -10,43 +10,79 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as OfferRouteImport } from './routes/offer'
+import { Route as TtfPrivacyRouteImport } from './routes/ttf-privacy'
+import { Route as TtfTermsRouteImport } from './routes/ttf-terms'
+import { Route as ThriveIndexRouteImport } from './routes/thrive/index'
+import { Route as ThriveSeedRouteImport } from './routes/thrive/seed'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OfferRoute = OfferRouteImport.update({
-  id: '/offer',
-  path: '/offer',
+const TtfPrivacyRoute = TtfPrivacyRouteImport.update({
+  id: '/ttf-privacy',
+  path: '/ttf-privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TtfTermsRoute = TtfTermsRouteImport.update({
+  id: '/ttf-terms',
+  path: '/ttf-terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThriveIndexRoute = ThriveIndexRouteImport.update({
+  id: '/thrive/',
+  path: '/thrive/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThriveSeedRoute = ThriveSeedRouteImport.update({
+  id: '/thrive/seed',
+  path: '/thrive/seed',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/offer': typeof OfferRoute
+  '/ttf-privacy': typeof TtfPrivacyRoute
+  '/ttf-terms': typeof TtfTermsRoute
+  '/thrive/seed': typeof ThriveSeedRoute
+  '/thrive/': typeof ThriveIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/offer': typeof OfferRoute
+  '/ttf-privacy': typeof TtfPrivacyRoute
+  '/ttf-terms': typeof TtfTermsRoute
+  '/thrive/seed': typeof ThriveSeedRoute
+  '/thrive': typeof ThriveIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/offer': typeof OfferRoute
+  '/ttf-privacy': typeof TtfPrivacyRoute
+  '/ttf-terms': typeof TtfTermsRoute
+  '/thrive/seed': typeof ThriveSeedRoute
+  '/thrive/': typeof ThriveIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/offer'
+  fullPaths: '/' | '/ttf-privacy' | '/ttf-terms' | '/thrive/seed' | '/thrive/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/offer'
-  id: '__root__' | '/' | '/offer'
+  to: '/' | '/ttf-privacy' | '/ttf-terms' | '/thrive/seed' | '/thrive'
+  id:
+    | '__root__'
+    | '/'
+    | '/ttf-privacy'
+    | '/ttf-terms'
+    | '/thrive/seed'
+    | '/thrive/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  OfferRoute: typeof OfferRoute
+  TtfPrivacyRoute: typeof TtfPrivacyRoute
+  TtfTermsRoute: typeof TtfTermsRoute
+  ThriveSeedRoute: typeof ThriveSeedRoute
+  ThriveIndexRoute: typeof ThriveIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,11 +94,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/offer': {
-      id: '/offer'
-      path: '/offer'
-      fullPath: '/offer'
-      preLoaderRoute: typeof OfferRouteImport
+    '/ttf-privacy': {
+      id: '/ttf-privacy'
+      path: '/ttf-privacy'
+      fullPath: '/ttf-privacy'
+      preLoaderRoute: typeof TtfPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ttf-terms': {
+      id: '/ttf-terms'
+      path: '/ttf-terms'
+      fullPath: '/ttf-terms'
+      preLoaderRoute: typeof TtfTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thrive/': {
+      id: '/thrive/'
+      path: '/thrive'
+      fullPath: '/thrive/'
+      preLoaderRoute: typeof ThriveIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thrive/seed': {
+      id: '/thrive/seed'
+      path: '/thrive/seed'
+      fullPath: '/thrive/seed'
+      preLoaderRoute: typeof ThriveSeedRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -70,7 +127,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  OfferRoute: OfferRoute,
+  TtfPrivacyRoute: TtfPrivacyRoute,
+  TtfTermsRoute: TtfTermsRoute,
+  ThriveSeedRoute: ThriveSeedRoute,
+  ThriveIndexRoute: ThriveIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
