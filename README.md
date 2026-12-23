@@ -1,18 +1,14 @@
-# Time To Thrive
+# The Sacred Test
 
-Clean, standalone rebuild of the **Time To Thrive** funnel with two routes:
+Static **TIME TO FLOURISH** quiz funnel served through this Lovable TanStack Start project.
 
-- `/` — Mobile-first 9:16 interactive video quiz (`01-quiz-videos/`, `02-audio/01_bgm.mp3`, achievement & blessing pop-ups).
-- `/offer` — Personalized offer page with vertical 9:16 VSL player, two "Seeds of Faith" plan sections (`$27`, `$47`, `$77`, `$100`), product overview, 7-day guarantee, recent winners, unlocked prosperity portals, warning box, and clean footer.
+- `/` — quiz homepage (`index.html`)
+- `/thrive/` — same quiz page
+- `/thrive/seed/` — VSL / Seed of Faith offer page
+- `/ttf-privacy` and `/ttf-terms` — legal pages as downloaded
+- `/thrive/media/` and `/_external/` — local images, quiz videos, audio, and mirrored scripts
 
-## Configuration
-
-Edit `src/config.js` to customize:
-
-- `plan27Url`, `plan47Url`, `plan77Url`, `plan100Url` (UTMs and query params are preserved and appended automatically)
-- `metaPixelId` and `utmifyPixelId` (optional; disabled when empty)
-- `vturbEmbedHtml` (optional; uses local `/time-to-thrive-assets/04-vsl/01_vsl_offer_720p.mp4` when empty)
-- `brandName`, `companyDetails`, `supportEmail`, and `legalLinks`
+The original HTML, CSS, JS, checkout links, and pixels are unchanged. TanStack Start still builds the app; `src/server.ts` returns the downloaded HTML for those routes so Lovable can publish the static site.
 
 ## Local Development
 

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head><script>(function(){if(location.protocol!=='file:')return;function s(){if(document.getElementById('__site_host_notice'))return;var d=document.createElement('div');d.id='__site_host_notice';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0A0A0A;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';d.innerHTML='<div style="max-width:440px;text-align:center;line-height:1.55"><div style="font-size:20px;font-weight:600;margin-bottom:12px">Quase l&aacute;: seu site precisa estar publicado</div><div style="opacity:.85;font-size:15px">Abrir o arquivo direto no computador n&atilde;o funciona, &eacute; uma prote&ccedil;&atilde;o do navegador. Para ver seu site, publique esta pasta em qualquer hospedagem de sites.</div><div style="opacity:.7;font-size:13px;margin-top:14px">Jeito r&aacute;pido e gr&aacute;tis: acesse <b>app.netlify.com/drop</b> e arraste a pasta para a p&aacute;gina.</div></div>';(document.body||document.documentElement).appendChild(d);}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',s);}else{s();}setTimeout(s,400);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nevian Track -->
+<script async src="https://track.nevian.io/nv.js?w=67fb06a2"></script>
+<title>The Sacred Test — Seven minutes with God's Word, every morning</title>
+<meta name="description" content="Seven minutes with God's Word every morning: a daily reading of prayers, scriptures and declarations to read aloud.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Sacred Test">
+<meta property="og:description" content="Seven minutes with God's Word, every morning.">
+<meta property="og:image" content="/thrive/media/voz/poster.jpg">
+<link rel="preload" as="image" href="/thrive/media/thrive/logo-flourish.webp">
+<style>
+  :root { --gold:#f3c34e; --gold2:#f7d873; --gold3:#e0a91d; --edge:#b8911f; --ink:#1a1206; --cream:#fff7e6; --muted:#d8cba7; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; color:var(--cream); background:#0b0805; font:18px/1.55 Georgia, 'Times New Roman', serif; }
+  /* fundo fixo por pseudo-elemento (background-attachment:fixed falha no iPhone) */
+  body::before { content:""; position:fixed; inset:-20vh 0; z-index:-1;   /* passa das bordas: cobre a área atrás das barras do iPhone */
+    background:linear-gradient(rgba(6,4,2,.80), rgba(6,4,2,.90)), url(/thrive/media/thrive/background.jpg) center top / cover no-repeat #0b0805; }
+  main { max-width:560px; margin:0 auto; padding:0 18px; }
+  section { padding:30px 0; }
+  .center { text-align:center; }
+
+  /* ---- herói ---- */
+  .hero { padding:34px 0 26px; text-align:center; }
+  .logo { display:block; width:190px; height:auto; margin:0 auto 14px; }
+  .kicker { margin:0 0 8px; font-size:13.5px; letter-spacing:3px; color:var(--gold); font-weight:bold; }
+  h1 { margin:0 0 12px; font-size:31px; line-height:1.2; text-shadow:0 2px 10px #000; }
+  .sub { margin:0 auto 22px; max-width:470px; color:#ffe9ab; font-size:18.5px; }
+
+  h2 { margin:0 0 16px; font-size:24px; line-height:1.25; color:var(--gold); text-align:center; }
+
+  .cta { display:block; width:100%; max-width:440px; margin:0 auto; text-align:center; text-decoration:none; font-weight:bold; font-size:21px; padding:17px 18px;
+    border-radius:14px; background:linear-gradient(180deg, var(--gold2), var(--gold3)); color:var(--ink);
+    box-shadow:0 5px 0 var(--edge), 0 0 26px rgba(243,195,78,.28); }
+  .cta:active { transform:translateY(2px); box-shadow:0 2px 0 var(--edge); }
+  .cta:focus-visible { outline:3px solid var(--cream); outline-offset:3px; }
+  .micro { margin:12px 0 0; text-align:center; font-size:15px; color:var(--muted); font-style:italic; }
+
+  .verse { margin:0; padding:18px 20px; border-left:4px solid var(--gold); background:rgba(21,17,10,.78); border-radius:0 12px 12px 0;
+    font-size:19px; font-style:italic; color:#ffe9ab; }
+  .verse cite { display:block; margin-top:8px; font-size:14.5px; font-style:normal; letter-spacing:1px; color:var(--muted); }
+
+  .items { display:grid; gap:12px; margin:0 auto; padding:0; list-style:none; max-width:860px; }
+  .items li { padding:16px 18px; border:1px solid rgba(243,195,78,.35); border-radius:12px; background:rgba(16,11,3,.72); }
+  .items b { display:block; color:var(--gold); font-size:18.5px; margin-bottom:3px; }
+
+  .steps { counter-reset:passo; display:grid; gap:16px; margin:0 auto; padding:0; list-style:none; max-width:860px; }
+  .steps li { counter-increment:passo; position:relative; padding:2px 0 0 54px; min-height:40px; }
+  .steps li::before { content:counter(passo); position:absolute; left:0; top:0; width:40px; height:40px; border-radius:50%;
+    display:grid; place-items:center; font-weight:bold; color:var(--ink); background:linear-gradient(180deg, var(--gold2), var(--gold3)); }
+  .steps b { display:block; color:var(--cream); }
+  .steps span { color:var(--muted); }
+
+  .card { max-width:620px; margin:0 auto; padding:22px 20px; border:2px solid var(--gold); border-radius:16px; background:rgba(8,6,3,.85); box-shadow:0 0 30px rgba(243,195,78,.18); }
+  .card ul { margin:0 0 16px; padding:0; list-style:none; display:grid; gap:12px; }
+  .card li b { color:var(--gold); }
+  .price { margin:0 0 12px; padding:13px 14px; border-radius:12px; background:rgba(243,195,78,.1); border:1px dashed rgba(243,195,78,.55); font-size:17px; }
+  .guarantee { margin:0; font-size:16.5px; color:var(--muted); }
+
+  .faq { max-width:720px; margin:0 auto; }
+  details { border-bottom:1px solid rgba(243,195,78,.25); padding:12px 0; }
+  summary { cursor:pointer; font-weight:bold; color:var(--cream); list-style:none; padding-right:28px; position:relative; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; position:absolute; right:4px; top:-2px; color:var(--gold); font-size:22px; }
+  details[open] summary::after { content:"–"; }
+  details p { margin:8px 0 0; color:var(--muted); }
+
+  footer { max-width:720px; margin:10px auto 0; padding:22px 18px 34px; border-top:1px solid rgba(243,195,78,.2);
+    font-size:13px; line-height:1.5; color:#a89a70; text-align:center; }
+  footer p { margin:0 0 10px; }
+
+  /* ---- computador ---- */
+  @media (min-width:880px) {
+    main { max-width:1060px; padding:0 32px; }
+    section { padding:48px 0; }
+    .hero { padding:48px 0 30px; }
+    .logo { width:150px; margin-bottom:10px; }
+    h1 { font-size:46px; }
+    h2 { font-size:32px; margin-bottom:28px; }
+    /* herói em duas colunas: texto à esquerda, versículo à direita */
+    .hero-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; text-align:left; max-width:980px; margin:0 auto; }
+    .hero-copy h1 { margin-top:0; }
+    .hero-copy .sub { margin-left:0; font-size:20px; max-width:none; }
+    .hero-copy .cta { margin-left:0; }
+    .hero-copy .micro { text-align:left; }
+    .verse { font-size:22px; padding:26px 28px; border-radius:0 16px 16px 0; }
+    .items { grid-template-columns:1fr 1fr; gap:18px; max-width:980px; }
+    .items li { padding:22px 24px; }
+    .steps { grid-template-columns:repeat(3,1fr); gap:28px; max-width:980px; }
+    .steps li { padding:56px 0 0; min-height:0; }
+    .steps li::before { left:0; top:0; }
+    .card { max-width:760px; padding:30px 32px; }
+    .card ul { grid-template-columns:1fr 1fr; gap:16px 26px; }
+    .card .price, .card .guarantee { grid-column:1 / -1; }
+    .card ul { display:grid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img class="logo" src="/thrive/media/thrive/logo-flourish.webp" width="800" height="733" alt="Time To Flourish">
+    <p class="kicker center">✦ THE SACRED TEST ✦</p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Seven minutes with God's Word, every morning</h1>
+        <p class="sub">Receive a daily reading of prayers, scriptures and declarations to read aloud each morning.</p>
+        <a class="cta" data-buy href="https://checkout-ds24.com/product/772944?plan=1576043&hide_plans">Buy Now – $27</a>
+        <p class="micro">Delivered instantly by email · 90-day guarantee</p>
+      </div>
+      <blockquote class="verse">“It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.”
+        <cite>LAMENTATIONS 3:22–23</cite></blockquote>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you read each morning</h2>
+    <ul class="items">
+      <li><b>An opening prayer</b>Begin your day with thanksgiving and place it in God's hands.</li>
+      <li><b>Who you are in God</b>Declarations to speak out loud, in your own name.</li>
+      <li><b>Scriptures for your life</b>Passages for your family, your health, your work and your provision.</li>
+      <li><b>A blessing for your home</b>Words of peace over your home and the people you love.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Get instant access</b><span>Complete your $27 order and everything arrives by email, right away.</span></li>
+      <li><b>Receive your Script</b><span>Your Divine Manifestation Script is prepared in your name, in 7 sacred parts.</span></li>
+      <li><b>Read it every morning</b><span>Seven minutes, out loud, for seven days — with the Faith &amp; Abundance Blueprint at your side.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What you receive</h2>
+    <div class="card">
+      <ul>
+        <li>📜 <b>Your Divine Manifestation Script</b> — 7 sacred parts and the 7-Minute Ritual, prepared in your name.</li>
+        <li>📖 <b>The Faith &amp; Abundance Blueprint</b> — 290 pages of prayers, scriptures and daily declarations for every area of your life.</li>
+        <li>📩 Delivered instantly by email · 100% digital · no app to install.</li>
+      </ul>
+      <p class="price">Your Script and the Blueprint, together: <b>$27</b>.</p>
+      <p class="guarantee">🛡️ 90-day guarantee — for any reason, write us one line within 90 days and receive your money back.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Do I need to install an app?</summary><p>No. Your Script and the Blueprint arrive by email, ready to read on your phone, tablet or computer.</p></details>
+      <details><summary>How long is the daily reading?</summary><p>About 7 minutes, read out loud each morning, for 7 days in a row — and you can keep reading it for as long as you like.</p></details>
+      <details><summary>What if it's not for me?</summary><p>You are covered by the 90-day guarantee: write us one line and receive your money back.</p></details>
+    </div>
+  </section>
+
+  <section class="center">
+    <h2>Your first morning can be tomorrow</h2>
+    <a class="cta" data-buy href="https://checkout-ds24.com/product/772944?plan=1576043&hide_plans">Buy Now – $27</a>
+    <p class="micro center">Delivered instantly by email · 90-day guarantee</p>
+  </section>
+</main>
+<footer>
+  <p>© 2026 The Sacred Test</p>
+  <p>A faith-based devotional for personal prayer and reflection. It is not financial, medical or legal advice, and experiences vary from person to person.</p>
+  <p>This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.</p>
+</footer>
+<script>
+  // leva as UTMs/fbclid do anúncio para o checkout de $27, e só elas: copiar o endereço inteiro deixava qualquer link
+  // com ?aff=<afiliado> entrar no checkout (04/12/2026)
+  var OK = 'https://checkout-ds24.com/product/772944?plan=1576043&hide_plans', TRACK = /^(utm_[a-z]+|fbclid|gclid|ttclid|src|sck)$/;
+  // o cid é o que o Nevian põe no link para casar a venda com o clique: fica, se tiver a forma dele
+  function buyUrl(u) {
+    var out = OK, cid = u && u.searchParams.get('cid');
+    new URLSearchParams(location.search).forEach(function (v, k) { if (TRACK.test(k)) out += '&' + k + '=' + encodeURIComponent(v); });
+    return out + (/^[0-9a-f]{24}$/.test(cid || '') ? '&cid=' + cid : '');
+  }
+  function parse(h) { try { return new URL(h); } catch (e) { return null; } }
+  document.querySelectorAll('a[data-buy]').forEach(function (a) {
+    a.href = buyUrl(parse(a.href));
+    // trava: na hora do clique o link tem que ser o nosso produto (772944, plano de $27) sem afiliado; senão volta o oficial
+    a.addEventListener('click', function () {
+      var u = parse(a.href);
+      if (u && /(^|\.)checkout-ds24\.com$/.test(u.hostname) && u.pathname === '/product/772944' && u.searchParams.getAll('plan').join() === '1576043' && !u.searchParams.has('aff')) return;
+      try { window.bt && window.bt('event', 'link_tamper', { to: u ? u.hostname + u.pathname : 'invalid' }); } catch (e) {}
+      a.href = buyUrl(u);
+    });
+  });
+</script>
+</body>
+</html>

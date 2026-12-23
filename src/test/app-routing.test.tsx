@@ -13,11 +13,18 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
-  it("matches a page for /offer instead of falling back to not found", () => {
+  it("matches a page for /thrive/seed instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    const matches = router.matchRoutes("/offer");
+    const matches = router.matchRoutes("/thrive/seed");
 
-    expect(matches.at(-1)?.routeId).toBe("/offer");
+    expect(matches.at(-1)?.routeId).toBe("/thrive/seed");
+  });
+
+  it("matches privacy and terms routes from the downloaded site", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/ttf-privacy").at(-1)?.routeId).toBe("/ttf-privacy");
+    expect(router.matchRoutes("/ttf-terms").at(-1)?.routeId).toBe("/ttf-terms");
   });
 });
