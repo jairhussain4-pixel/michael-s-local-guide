@@ -27,6 +27,9 @@ const HTML_PAGES: Record<string, string> = {
   "/thrive/media/voz": "thrive/media/voz/index.html",
   "/thrive/media/voz/": "thrive/media/voz/index.html",
   "/thrive/media/voz/index.html": "thrive/media/voz/index.html",
+  "/members": "members/index.html",
+  "/members/": "members/index.html",
+  "/members/index.html": "members/index.html",
 };
 
 const FONT_CSS_PATH = "/_external/fonts.googleapis.com/css2__40c5de79";
@@ -43,7 +46,10 @@ function sacredStaticPagesPlugin(): Plugin {
 
         const pathname = (req.url ?? "/").split("?")[0] ?? "/";
 
-        if (pathname.startsWith("/thrive/media/") && !pathname.includes("..")) {
+        if (
+          (pathname.startsWith("/thrive/media/") || pathname.startsWith("/members/")) &&
+          !pathname.includes("..")
+        ) {
           const filePath = resolve(server.config.root, "public", pathname.replace(/^\/+/, ""));
           const publicRoot = resolve(server.config.root, "public");
           if (
@@ -61,6 +67,8 @@ function sacredStaticPagesPlugin(): Plugin {
               ".png": "image/png",
               ".webp": "image/webp",
               ".js": "text/javascript; charset=utf-8",
+              ".pdf": "application/pdf",
+              ".json": "application/json; charset=utf-8",
             };
             const contentType = types[ext];
             if (contentType) {
@@ -121,6 +129,16 @@ function sacredStaticPagesPlugin(): Plugin {
             return;
           }
           res.end(css);
+          return;
+        }
+
+        if (pathname === "/members") {
+          const searchIndex = (req.url ?? "").indexOf("?");
+          const search = searchIndex >= 0 ? (req.url ?? "").slice(searchIndex) : "";
+          res.statusCode = 302;
+          res.setHeader("Location", "/members/" + search);
+          res.setHeader("Cache-Control", "no-cache");
+          res.end();
           return;
         }
 

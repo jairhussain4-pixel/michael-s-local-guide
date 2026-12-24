@@ -4,6 +4,7 @@ import { resolve, sep } from "node:path";
 import quizHtml from "../../public/index.html?raw";
 import thriveHtml from "../../public/thrive/index.html?raw";
 import seedHtml from "../../public/thrive/seed/index.html?raw";
+import membersHtml from "../../public/members/index.html?raw";
 import privacyHtml from "../../public/ttf-privacy/index.html?raw";
 import termsHtml from "../../public/ttf-terms/index.html?raw";
 import vozIndexHtml from "../../public/thrive/media/voz/index.html?raw";
@@ -27,6 +28,9 @@ const HTML_PAGES: Record<string, string> = {
   "/thrive/media/voz": vozIndexHtml,
   "/thrive/media/voz/": vozIndexHtml,
   "/thrive/media/voz/index.html": vozIndexHtml,
+  "/members": membersHtml,
+  "/members/": membersHtml,
+  "/members/index.html": membersHtml,
 };
 
 const FONT_CSS_PATH = "/_external/fonts.googleapis.com/css2__40c5de79";
@@ -39,6 +43,8 @@ const MEDIA_TYPES: Record<string, string> = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".js": "text/javascript; charset=utf-8",
+  ".pdf": "application/pdf",
+  ".json": "application/json; charset=utf-8",
 };
 
 function htmlResponse(html: string, method: string): Response {
@@ -68,7 +74,7 @@ function mediaTypeFor(pathname: string): string | null {
 }
 
 function resolvePublicFile(pathname: string): string | null {
-  if (!pathname.startsWith("/thrive/media/")) return null;
+  if (!pathname.startsWith("/thrive/media/") && !pathname.startsWith("/members/")) return null;
   if (pathname.includes("..")) return null;
   const relative = pathname.replace(/^\/+/, "");
   for (const root of publicRoots()) {
@@ -162,6 +168,13 @@ export function serveSacredStatic(request: Request): Response | null {
 
   const media = servePublicMedia(request, pathname);
   if (media) return media;
+
+  if (pathname === "/members") {
+    return new Response(null, {
+      status: 302,
+      headers: { location: "/members/" + new URL(request.url).search, "cache-control": "no-cache" },
+    });
+  }
 
   const html = HTML_PAGES[pathname];
   if (!html) {
