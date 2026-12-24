@@ -238,6 +238,10 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
   .seed-cta { display:block; text-align:center; text-decoration:none; font-family:inherit; font-weight:bold; font-size:23px; padding:18px; width:100%; border:none;
     border-radius:16px; background:linear-gradient(180deg,#f7d873,#e0a91d); color:#1a1206; cursor:pointer;
     box-shadow:0 6px 0 #b8911f; }
+  .seed-deliver { list-style:none; margin:0; padding:12px 14px; text-align:left; font-size:15px; line-height:1.45;
+    color:#fff7e6; background:rgba(16,11,3,.78); border:1px solid rgba(243,195,78,.4); border-radius:12px; }
+  .seed-deliver li + li { margin-top:8px; }
+  .seed-deliver li::before { content:"• "; color:#f3c34e; font-weight:bold; }
   .seed-cta:active { transform:translateY(2px); box-shadow:0 2px 0 #b8911f; }
   /* seed tiers (letter v2) */
   .tier { text-align:center; }
@@ -255,13 +259,14 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
   .ln-same { font-size:17px; color:#cdbd92; max-width:560px; margin:0 auto 6px; }
   .lean #sendTo { margin:4px auto 0 !important; font-size:16px !important; }
   .lean .seeds { gap:14px; max-width:520px; margin:18px auto 0; }
-  .lean .seed-block { display:grid; grid-template-columns:118px 1fr; grid-template-areas:"img tier" "img cta";
+  .lean .seed-block { display:grid; grid-template-columns:118px 1fr; grid-template-areas:"img tier" "deliver deliver" "cta cta";
     align-items:center; gap:10px 14px; max-width:520px; padding:12px; text-align:left;
     background:rgba(0,0,0,.72); border:2px solid rgba(243,195,78,.45); border-radius:16px; box-shadow:0 0 18px rgba(243,195,78,.12); }
   .lean .seed-card { grid-area:img; border-width:2px; border-radius:12px; }
   .lean .tier { grid-area:tier; text-align:left; }
   .lean .tier-name { font-size:20px; line-height:1.2; }
   .lean .tier-desc { font-size:16px; line-height:1.35; margin-top:3px; }
+  .lean .seed-deliver { grid-area:deliver; font-size:14.5px; }
   .lean .seed-cta { grid-area:cta; font-size:19px; padding:13px 10px; border-radius:12px; box-shadow:0 5px 0 #b8911f; }
   /* no computador continua 1 coluna (em 2x2 o nome e o botão quebravam linha) */
   @media (min-width:700px){ .lean .seeds { grid-template-columns:1fr; max-width:560px; gap:16px; }
@@ -322,7 +327,7 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
 
   <div class="wrap">
     <img src="/thrive/media/thrive/logo-flourish.webp" alt="Time To Flourish" class="logo" onerror="this.style.display='none'">
-    <h1 id="headline" data-clarity-mask="true">Your Divine Manifestation Script Is Ready</h1>
+    <h1 id="headline">Your Divine Manifestation Script Is Ready</h1>
     <div class="sub" id="sub">Watch the message below, then choose your Seed of Faith to receive your Script.</div>
 
     <div class="videobox">
@@ -379,7 +384,7 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
 
     
     <section class="lean" id="lean" style="display:none">
-      <p class="ln-kicker" id="lnKicker" data-clarity-mask="true">And now, it is your turn.</p>
+      <p class="ln-kicker" id="lnKicker">And now, it is your turn.</p>
       <h2 class="ln-h">Not four prices. Four harvests.</h2>
       <p class="ln-line">Plant the size of what you are asking for.</p>
       <p class="ln-same">Every seed brings you exactly the same Script and Blueprint, sent to your email right away.</p>
@@ -730,8 +735,8 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
       👇 Click… choose your seed…
       <span class="gold">👉 Unlock your Divine Manifestation Script</span>
     </div>
-    <h2 id="chooseHead" data-clarity-mask="true">Make your choice now!</h2>
-    <p id="sendTo" data-clarity-mask="true" style="display:none; font-size:18px; color:#cdbd92; margin:-6px auto 18px;"></p>
+    <h2 id="chooseHead">Make your choice now!</h2>
+    <p id="sendTo" style="display:none; font-size:18px; color:#cdbd92; margin:-6px auto 18px;"></p>
     <p id="sameNote" style="display:none; font-size:17px; color:#ffe9ab; max-width:620px; margin:-4px auto 8px;">Whatever seed you choose, you receive exactly the same: your complete Script and the full Blueprint.</p>
     <div class="seeds" id="seeds"></div>
 
@@ -752,7 +757,7 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
   
   
   
-  const seedLinks = {"27":"https://checkout-ds24.com/product/772944?plan=1576043&hide_plans","47":"https://checkout-ds24.com/product/772944?plan=1591864&hide_plans","77":"https://checkout-ds24.com/product/772944?plan=1591865&hide_plans","100":"https://checkout-ds24.com/product/772944?plan=1591866&hide_plans"};
+  const seedLinks = {"27":"https://whop.com/checkout/plan_cHNhwLBNdWVlQ","47":"https://whop.com/checkout/plan_eqgEjPzsJ5l2y","77":"https://whop.com/checkout/plan_N2rItVKubU5RX","100":"https://whop.com/checkout/plan_34CtENTU0Yk0j"};
   
   const seedImgs = { "27":"/thrive/media/seed/seed-27.webp", "47":"/thrive/media/seed/seed-47.webp", "77":"/thrive/media/seed/seed-77.webp", "100":"/thrive/media/seed/seed-87.webp" };
   
@@ -785,9 +790,16 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
     var ok = seedLinks[amt];
     return b.href = ok;
   }
+  const seedDeliver =
+    '<ul class="seed-deliver">'+
+      '<li>Your Divine Manifestation Script, prepared in your name: 7 sacred parts + the 7-Minute Ritual (value $97)</li>'+
+      '<li>The Faith &amp; Abundance Blueprint: prayers, scriptures and daily declarations (value $67)</li>'+
+      '<li>Delivered by email</li>'+
+    '</ul>';
   $('seeds').innerHTML = ["27","47","77","100"].map(a =>
     '<div class="seed-block">'+
       '<a id="begin_checkout" class="seed-card" data-amt="'+a+'" href="'+seedLinks[a]+'"><img src="'+seedImgs[a]+'" alt="Seed of Faith - $'+a+'" width="900" height="900" loading="lazy"></a>'+
+      seedDeliver +
       '<a id="begin_checkout" class="seed-cta" data-amt="'+a+'" href="'+seedLinks[a]+'">This is the life I choose – $'+a+'</a>'+
     '</div>').join('');
   if(prefillEmail){
@@ -867,7 +879,7 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
   $('chooseHead').textContent = N ? N + ", Make your choice now!" : "Make your choice now!";
 
   
-  document.querySelectorAll('.nm').forEach(s => { s.textContent = N ? N + (s.getAttribute('data-post') || '') : ''; s.setAttribute('data-clarity-mask', 'true'); });
+  document.querySelectorAll('.nm').forEach(s => { s.textContent = N ? N + (s.getAttribute('data-post') || '') : ''; });
   if(!N){ document.querySelectorAll('.nm-only').forEach(p => { p.style.display = 'none'; }); }
 
   

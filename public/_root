@@ -108,7 +108,7 @@
       <div class="hero-copy">
         <h1>Seven minutes with God's Word, every morning</h1>
         <p class="sub">Receive a daily reading of prayers, scriptures and declarations to read aloud each morning.</p>
-        <a class="cta" data-buy href="https://checkout-ds24.com/product/772944?plan=1576043&hide_plans">Buy Now – $27</a>
+        <a class="cta" data-buy href="https://whop.com/checkout/plan_cHNhwLBNdWVlQ">Buy Now – $27</a>
         <p class="micro">Delivered instantly by email · 90-day guarantee</p>
       </div>
       <blockquote class="verse">“It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.”
@@ -159,7 +159,7 @@
 
   <section class="center">
     <h2>Your first morning can be tomorrow</h2>
-    <a class="cta" data-buy href="https://checkout-ds24.com/product/772944?plan=1576043&hide_plans">Buy Now – $27</a>
+    <a class="cta" data-buy href="https://whop.com/checkout/plan_cHNhwLBNdWVlQ">Buy Now – $27</a>
     <p class="micro center">Delivered instantly by email · 90-day guarantee</p>
   </section>
 </main>
@@ -169,17 +169,16 @@
   <p>This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.</p>
 </footer>
 <script>
-  var OK = 'https://checkout-ds24.com/product/772944?plan=1576043&hide_plans';
+  var OK = 'https://whop.com/checkout/plan_cHNhwLBNdWVlQ';
   function buyUrl() {
     return OK;
   }
   function parse(h) { try { return new URL(h); } catch (e) { return null; } }
   document.querySelectorAll('a[data-buy]').forEach(function (a) {
     a.href = buyUrl();
-    // trava: na hora do clique o link tem que ser o nosso produto (772944, plano de $27) sem afiliado; senão volta o oficial
     a.addEventListener('click', function () {
       var u = parse(a.href);
-      if (u && /(^|\.)checkout-ds24\.com$/.test(u.hostname) && u.pathname === '/product/772944' && u.searchParams.getAll('plan').join() === '1576043' && !u.searchParams.has('aff')) return;
+      if (u && /(^|\.)whop\.com$/.test(u.hostname) && u.pathname === '/checkout/plan_cHNhwLBNdWVlQ') return;
       a.href = buyUrl();
     });
   });

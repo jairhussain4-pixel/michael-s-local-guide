@@ -635,12 +635,6 @@
     };
 
     
-    var oLead = sendLead;
-    sendLead = function () {
-      var n = userName;
-      if (vzNoName) userName = '';
-      try { oLead(); } finally { userName = n; }
-    };
     ['previewScreen', 'emailScreen'].forEach(function (id) {
       var tela = $(id); if (!tela) return;
       tela.addEventListener('click', abencoaVsl, true);

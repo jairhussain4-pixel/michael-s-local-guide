@@ -757,7 +757,7 @@ const unlocked = [];
 
 
 
-const seedLinks = {"27":"#","47":"#","77":"#","100":"#"};
+const seedLinks = {"27":"https://whop.com/checkout/plan_cHNhwLBNdWVlQ","47":"https://whop.com/checkout/plan_eqgEjPzsJ5l2y","77":"https://whop.com/checkout/plan_N2rItVKubU5RX","100":"https://whop.com/checkout/plan_34CtENTU0Yk0j"};
 
 const winners = [];
 
@@ -1188,27 +1188,10 @@ async function submitEmail(){
   userEmail = v.toLowerCase();
   input.blur();
   try { localStorage.setItem('flourish_email', userEmail); } catch(e){}
-  sendLead();
   // only the domain goes to the dataLayer (GA4 must not receive the address)
   qz('email_submit', { quiz_answer: userEmail.split('@')[1].slice(0, 60), quiz_ms: Date.now() - qzShownAt });
   gotoOffer();
 }
-// the Lead (name and email) is saved by Golden Tool's sacred-lead function on Supabase; it drops the rest of the body
-const LEAD_URL = 'https://rlnfpgbtlrnitbulvwkh.supabase.co/functions/v1/sacred-lead';
-function sendLead(){
-  let tz = "";
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){}
-  const payload = JSON.stringify({
-    funnel: 'flourish_en', email: userEmail, name: userName,
-    answers: answers.slice(), balance: typeof answers[0] === 'number' ? answers[0] : null,
-    unlocked: unlocked.slice(),
-    lang: navigator.language || "", tz: tz, page: location.pathname,
-  });
-  // text/plain beacon: no preflight, and it survives the navigation to /seed
-  try { if(navigator.sendBeacon && navigator.sendBeacon(LEAD_URL, payload)) return; } catch(e){}
-  try { fetch(LEAD_URL, { method:'POST', body:payload, keepalive:true, headers:{ 'Content-Type':'text/plain' } }); } catch(e){}
-}
-
 
 function gotoOffer(){
   const offer = {
