@@ -1,16 +1,28 @@
 <!DOCTYPE html><html lang="en"><head><script>(function(){if(location.protocol!=='file:')return;function s(){if(document.getElementById('__site_host_notice'))return;var d=document.createElement('div');d.id='__site_host_notice';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0A0A0A;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';d.innerHTML='<div style="max-width:440px;text-align:center;line-height:1.55"><div style="font-size:20px;font-weight:600;margin-bottom:12px">Quase l&aacute;: seu site precisa estar publicado</div><div style="opacity:.85;font-size:15px">Abrir o arquivo direto no computador n&atilde;o funciona, &eacute; uma prote&ccedil;&atilde;o do navegador. Para ver seu site, publique esta pasta em qualquer hospedagem de sites.</div><div style="opacity:.7;font-size:13px;margin-top:14px">Jeito r&aacute;pido e gr&aacute;tis: acesse <b>app.netlify.com/drop</b> e arraste a pasta para a p&aacute;gina.</div></div>';(document.body||document.documentElement).appendChild(d);}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',s);}else{s();}setTimeout(s,400);})();</script><script>window.__pk="k3"</script><script>window.__ttfAB={"quiz_voz":0,"quiz_entrada":0}</script>
+<script>
+(function () {
+  var DROP = /^(utm_[a-z0-9_]+|fbclid|gclid|ttclid|msclkid|wbraid|gbraid|xcod|sck|src|cid|btk|btc|nvid|aff|sub(?:[1-9]|1\d|20))$/i;
+  window.__funnelSearch = function () {
+    try {
+      var q = new URLSearchParams(location.search), out = [];
+      q.forEach(function (v, k) {
+        if (!DROP.test(k)) out.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
+      });
+      return out.length ? "?" + out.join("&") : "";
+    } catch (e) { return ""; }
+  };
+  try { localStorage.removeItem("pf_tracking"); } catch (e) {}
+})();
+</script>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Nevian Track -->
-<script async src="/_external/track.nevian.io/nv__4a4bfa47.js"></script>
-
 <script>
 
 (function(){try{var s=sessionStorage,p=performance,n=((p.getEntriesByType&&p.getEntriesByType("navigation")[0])||{}).type;
 if(!n&&p.navigation)n=p.navigation.type===2?"back_forward":p.navigation.type===1?"reload":"";
 if(s.getItem("ttf_emb_on")==="1"&&s.getItem("flourish_offer")&&(n==="back_forward"||n==="reload")){window.__ttfIndo=1;
-document.documentElement.style.visibility="hidden";location.replace("/thrive/seed/index.html"+location.search);}}catch(e){}})();
+document.documentElement.style.visibility="hidden";location.replace("/thrive/seed/index.html"+(window.__funnelSearch?window.__funnelSearch():""));}}catch(e){}})();
 </script>
 
 
@@ -404,45 +416,6 @@ document.documentElement.style.visibility="hidden";location.replace("/thrive/see
 
 <script>
 (function () {
-  var KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term',
-              'fbclid','gclid','ttclid','xcod','sck'];
-  var STORE = 'pf_tracking';
-  function read(){ try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch(e){ return {}; } }
-  // capture on landing; merge so a later page view never wipes the original source
-  try {
-    var q = new URLSearchParams(location.search), saved = read(), dirty = false;
-    KEYS.forEach(function (k) {
-      var v = q.get(k);
-      if (v && saved[k] !== v) { saved[k] = v; dirty = true; }
-    });
-    if (dirty) localStorage.setItem(STORE, JSON.stringify(saved));
-  } catch (e) {}
-  window.pfTrackingParams = function () {
-    var saved = read(), parts = [];
-    for (var k in saved) {
-      if (saved[k]) parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(saved[k]));
-    }
-    return parts.join('&');
-  };
-  // Only fills gaps: never overwrites a param already present on the outbound URL.
-  window.pfWithTracking = function (url) {
-    var saved = read(), existing, parts = [];
-    try { existing = new URLSearchParams(url.split('?')[1] || ''); }
-    catch (e) { existing = null; }
-    for (var k in saved) {
-      if (!saved[k]) continue;
-      if (existing && existing.get(k)) continue;
-      parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(saved[k]));
-    }
-    if (!parts.length) return url;
-    return url + (url.indexOf('?') === -1 ? '?' : '&') + parts.join('&');
-  };
-})();
-</script>
-
-
-<script>
-(function () {
   try { if (/[?&]novo=1(&|$)/.test(location.search)) { localStorage.removeItem('flourish_done'); localStorage.removeItem('flourish_prog'); } } catch (e) {}
   var KEY = 'ttf_quiz_ab', BASE = 'voz', arm = 'classico', como = 'fora', ligado = false, forca = null;
   try { if (window.__ttfAB && typeof window.__ttfAB.quiz_voz !== 'undefined') ligado = !!window.__ttfAB.quiz_voz; } catch (e) {}
@@ -784,7 +757,7 @@ const unlocked = [];
 
 
 
-const seedLinks = {"27":"#","47":"#","77":"#","100":"#"};
+const seedLinks = {"27":"https://whop.com/checkout/plan_cHNhwLBNdWVlQ","47":"https://whop.com/checkout/plan_eqgEjPzsJ5l2y","77":"https://whop.com/checkout/plan_N2rItVKubU5RX","100":"https://whop.com/checkout/plan_34CtENTU0Yk0j"};
 
 const winners = [];
 
@@ -1046,7 +1019,7 @@ function startLoading(){
   let pct = 0, asked = false, paused = false;
   const fill = $('loadFill'), pctEl = $('loadPct'), statusEl = $('loadStatus');
 
-  // nothing to wait for any more — the VSL is served by VTurb on the next page
+  // nothing to wait for any more — the VSL is served locally on the next page
   const timer = setInterval(()=>{
     if(paused) return;
     // one commitment before the seal: the 7-minute, 7-day ritual of the real Script
@@ -1215,29 +1188,10 @@ async function submitEmail(){
   userEmail = v.toLowerCase();
   input.blur();
   try { localStorage.setItem('flourish_email', userEmail); } catch(e){}
-  sendLead();
   // only the domain goes to the dataLayer (GA4 must not receive the address)
   qz('email_submit', { quiz_answer: userEmail.split('@')[1].slice(0, 60), quiz_ms: Date.now() - qzShownAt });
   gotoOffer();
 }
-// the Lead (name and email) is saved by Golden Tool's sacred-lead function on Supabase; it drops the rest of the body
-const LEAD_URL = 'https://rlnfpgbtlrnitbulvwkh.supabase.co/functions/v1/sacred-lead';
-function sendLead(){
-  let tracking = {};
-  try { tracking = JSON.parse(localStorage.getItem('pf_tracking') || '{}'); } catch(e){}
-  let tz = "";
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){}
-  const payload = JSON.stringify({
-    funnel: 'flourish_en', email: userEmail, name: userName,
-    answers: answers.slice(), balance: typeof answers[0] === 'number' ? answers[0] : null,
-    unlocked: unlocked.slice(), tracking: tracking,
-    lang: navigator.language || "", tz: tz, page: location.pathname,
-  });
-  // text/plain beacon: no preflight, and it survives the navigation to /seed
-  try { if(navigator.sendBeacon && navigator.sendBeacon(LEAD_URL, payload)) return; } catch(e){}
-  try { fetch(LEAD_URL, { method:'POST', body:payload, keepalive:true, headers:{ 'Content-Type':'text/plain' } }); } catch(e){}
-}
-
 
 function gotoOffer(){
   const offer = {
@@ -1252,8 +1206,7 @@ function gotoOffer(){
   try { sessionStorage.setItem('flourish_offer', JSON.stringify(offer)); } catch(e){}
   // the finished quiz stays in this browser: whoever comes back skips the 20 questions
   try { localStorage.setItem(DONE_KEY, JSON.stringify(Object.assign({ v: 1, ts: Date.now(), answers: answers.slice() }, offer))); } catch(e){}
-  // keep the UTMs on the URL across the hand-off, not just in localStorage
-  window.location.href = '/thrive/seed/index.html' + window.location.search;
+  window.location.href = '/thrive/seed/index.html' + (window.__funnelSearch ? window.__funnelSearch() : '');
 }
 
 
@@ -1505,7 +1458,7 @@ $('logoImg').onerror = function(){ this.style.display='none'; };
         seedFrame = document.createElement('iframe');
         seedFrame.id = 'qSeed'; seedFrame.title = 'Your message';
         seedFrame.setAttribute('allow', 'autoplay; fullscreen');
-        seedFrame.src = '/thrive/seed/index.html' + window.location.search;
+        seedFrame.src = '/thrive/seed/index.html' + (window.__funnelSearch ? window.__funnelSearch() : '');
         document.body.appendChild(seedFrame);
       } catch (e) { seedFrame = null; }
     }

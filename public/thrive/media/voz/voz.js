@@ -33,7 +33,7 @@
   var vzNoName = false, tocadas = {}, PROG = null;
   var seedFrame = null, vslOn = false;       
   var musSrc = null, musWA = false;          
-  var EMB_VSL = /[?&]emb=1(&|$)/.test(location.search);   // VTurb: por padrão o quiz NAVEGA para a VSL; ?emb=1 força embutir     
+  var EMB_VSL = /[?&]emb=1(&|$)/.test(location.search);   // por padrão o quiz NAVEGA para a VSL; ?emb=1 força embutir     
   
   var ENTRADA_CLASSICA = window.__vzEntrada === 'classica';
   var carregado = false, mostrado = false, spkEl = null;
@@ -458,7 +458,7 @@
       seedFrame = document.createElement('iframe');
       seedFrame.id = 'vzSeed'; seedFrame.title = 'Your message';
       seedFrame.setAttribute('allow', 'autoplay; fullscreen');
-      seedFrame.src = '/thrive/seed/' + window.location.search;
+      seedFrame.src = '/thrive/seed/' + (window.__funnelSearch ? window.__funnelSearch() : '');
       document.body.appendChild(seedFrame);
     } catch (e) { seedFrame = null; }
   }
@@ -635,12 +635,6 @@
     };
 
     
-    var oLead = sendLead;
-    sendLead = function () {
-      var n = userName;
-      if (vzNoName) userName = '';
-      try { oLead(); } finally { userName = n; }
-    };
     ['previewScreen', 'emailScreen'].forEach(function (id) {
       var tela = $(id); if (!tela) return;
       tela.addEventListener('click', abencoaVsl, true);
