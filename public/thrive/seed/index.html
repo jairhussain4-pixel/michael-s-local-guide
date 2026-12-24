@@ -18,15 +18,25 @@ if(g&&window.top===window){window.__ttfGo=g[1];document.documentElement.classNam
 ["insertBefore","appendChild"].forEach(function(m){var o=Node.prototype[m];Node.prototype[m]=function(n,ref){if(window.__embHold&&gw(n)){window.__embHold.push([this,o,n,ref]);return n}return o.apply(this,arguments)}});
 window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]).forEach(function(x){try{x[1].call(x[0],x[2],x[3]&&x[3].parentNode===x[0]?x[3]:null)}catch(e){}})}})()}</script>
 <script>try{var __n=new URLSearchParams(location.search).get("n");if(__n)localStorage.setItem("flourish_name",__n.replace(/[<>&"`]/g,"").slice(0,60));}catch(e){}</script>
+<script>
+(function () {
+  var DROP = /^(utm_[a-z0-9_]+|fbclid|gclid|ttclid|msclkid|wbraid|gbraid|xcod|sck|src|cid|btk|btc|nvid|aff|sub(?:[1-9]|1\d|20))$/i;
+  try {
+    var q = new URLSearchParams(location.search), out = [], dirty = false;
+    q.forEach(function (v, k) {
+      if (DROP.test(k)) { dirty = true; return; }
+      out.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
+    });
+    if (dirty) history.replaceState(null, "", location.pathname + (out.length ? "?" + out.join("&") : "") + location.hash);
+  } catch (e) {}
+  try { localStorage.removeItem("pf_tracking"); } catch (e) {}
+})();
+</script>
 
 <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Nevian Track -->
-<script async src="/_external/track.nevian.io/nv__4a4bfa47.js"></script>
 
-
-<link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/_external/fonts.googleapis.com/css2__40c5de79">
@@ -67,7 +77,7 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
     -webkit-appearance:none !important;
   }
 
-  /* ===== player próprio (substitui o VTurb): vídeo 9:16 + legenda do nome + barra =====
+  /* ===== player próprio: vídeo 9:16 + legenda do nome + barra =====
      --u = 1% da largura do player (o script atualiza); tudo que fica por cima do vídeo
      é medido nela, então escala junto com o player. */
   .vs { position:relative; width:100%; max-width:420px; max-width:min(420px, calc((100vh - 40px) * .5625));
@@ -128,6 +138,14 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
                box-shadow:0 calc(var(--u) * 1.2) 0 #b8911f; animation:vsPulse 1.6s ease-in-out infinite; }
   .vs-res-re { font-size:calc(var(--u) * 4.3); border:2px solid rgba(243,195,78,.55); background:transparent; color:#fff7e6; }
   @keyframes vsPulse { 50% { transform:scale(1.04); } }
+
+  .vs-hit { z-index:2; }
+  .vs-bar { z-index:5; }
+  .vs-smart { position:absolute; inset:0; z-index:4; display:flex; align-items:center; justify-content:center;
+              background:rgba(0,0,0,.28); cursor:pointer; }
+  .vs-smart[hidden] { display:none; }
+  .vs-smart img { width:78%; max-width:320px; height:auto; display:block;
+                  animation:vsPulse 1.6s ease-in-out infinite; pointer-events:none; }
   .cta { font-family:inherit; font-size:28px; font-weight:bold; padding:20px 34px; border:none;
     border-radius:14px; background:linear-gradient(180deg,#f7d873,#e0a91d); color:#1a1206; cursor:pointer;
     width:100%; max-width:560px; box-shadow:0 6px 0 #b8911f, 0 0 30px rgba(243,195,78,.25);
@@ -281,44 +299,6 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
   .lean .seed-block { margin-bottom:0; }
   .lean .seed-cta { margin-top:0; }
 </style>
-
-<script>
-(function () {
-  var KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term',
-              'fbclid','gclid','ttclid','xcod','sck'];
-  var STORE = 'pf_tracking';
-  function read(){ try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch(e){ return {}; } }
-  // capture on landing; merge so a later page view never wipes the original source
-  try {
-    var q = new URLSearchParams(location.search), saved = read(), dirty = false;
-    KEYS.forEach(function (k) {
-      var v = q.get(k);
-      if (v && saved[k] !== v) { saved[k] = v; dirty = true; }
-    });
-    if (dirty) localStorage.setItem(STORE, JSON.stringify(saved));
-  } catch (e) {}
-  window.pfTrackingParams = function () {
-    var saved = read(), parts = [];
-    for (var k in saved) {
-      if (saved[k]) parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(saved[k]));
-    }
-    return parts.join('&');
-  };
-  // Only fills gaps: never overwrites a param already present on the outbound URL.
-  window.pfWithTracking = function (url) {
-    var saved = read(), existing, parts = [];
-    try { existing = new URLSearchParams(url.split('?')[1] || ''); }
-    catch (e) { existing = null; }
-    for (var k in saved) {
-      if (!saved[k]) continue;
-      if (existing && existing.get(k)) continue;
-      parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(saved[k]));
-    }
-    if (!parts.length) return url;
-    return url + (url.indexOf('?') === -1 ? '?' : '&') + parts.join('&');
-  };
-})();
-</script>
 <style id="_anim_reset" data-anim-reset="true">
 [style*="opacity: 0"], [style*="opacity:0"], [style*="opacity: 0 "] { opacity: 1 !important; }
 [style*="translate"]:not(.allow-translate) { transform: none !important; }
@@ -347,8 +327,21 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
 
     <div class="videobox">
       
-      <vturb-smartplayer id="vid-6b0a2ae2ce11ffba19051365" style="display:block;margin:0 auto;width:100%;max-width:400px"><div class="vturb-player-placeholder" style="position:relative;width:100%;padding:177.77777777777777% 0 0;z-index:0;background-color:black"></div></vturb-smartplayer>
-      <script type="text/javascript">var s=document.createElement("script");s.src="/_external/scripts.converteai.net/994cf698-b78a-4069-ba64-961b880543f5/players/6b0a2ae2ce11ffba19051365/v4/player.js",s.async=!0,document.head.appendChild(s);</script>
+      <div class="vs" id="seedVsl">
+        <video id="seedVslVideo" src="/thrive/media/seed/vsl.mp4" poster="/thrive/media/seed/poster.jpg" playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+        <div class="vs-bar" aria-hidden="true"><i></i></div>
+        <button type="button" class="vs-hit" id="seedVslHit" aria-label="Play video"></button>
+        <div class="vs-smart" id="seedVslSmart" hidden>
+          <img src="/thrive/media/seed/smart-autoplay.png" alt="Tap to continue" width="804" height="844">
+        </div>
+        <div class="vs-res" id="seedVslResume" hidden>
+          <div class="vs-res-card">
+            <span class="vs-t1">You have already started watching this video</span>
+            <button type="button" class="vs-res-go" id="seedVslContinue">Continue watching?</button>
+            <button type="button" class="vs-res-re" id="seedVslRestart">Start from beginning?</button>
+          </div>
+        </div>
+      </div>
       <script>
 
 (function () {
@@ -381,32 +374,7 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
   }
 })();
       </script>
-      <script>
-/* Controlador do player do VTurb (substitui o player próprio da VSL).
-   Mantém window.__vslTime (segundos) para a métrica de clique nas sementes,
-   avisa o estágio 'vsl' ao começar, e alimenta a revelação das sementes (8:55). */
-(function () {
-  var started = false;
-  window.__vslTime = 0; window.__vslSom = false;
-  function inst(){ try { return window.smartplayer && window.smartplayer.instances && window.smartplayer.instances[0]; } catch (e) { return null; } }
-  var t0 = Date.now();
-  var iv = setInterval(function () {
-    var p = inst();
-    if (p) { clearInterval(iv); wire(p); }
-    else if (Date.now() - t0 > 25000) clearInterval(iv);
-  }, 150);
-  function wire(p) {
-    try { p.on('timeupdate', function (t) { if (typeof t === 'number') { window.__vslTime = t; if (window.__vzSeedReveal) window.__vzSeedReveal(t); } }); } catch (e) {}
-    try { p.on('play', function () {
-      window.__vslSom = true;
-      if (!started) { started = true;
-        try { if (window.__ttfStage) window.__ttfStage('vsl'); } catch (e) {}
-        try { (window.dataLayer = window.dataLayer || []).push({ event:'quiz_step', quiz_event:'vsl_play', quiz_q:'seed_vsl', quiz_answer:undefined, quiz_ms:undefined, quiz_amount:undefined }); } catch (e) {}
-      }
-    }); } catch (e) {}
-  }
-})();
-</script>
+      <script src="/thrive/media/seed/player.js"></script>
     </div>
 
     
@@ -794,18 +762,6 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
   let prefillEmail = "";
   try { prefillEmail = String(sessionStorage.getItem('ttf_go_email') || (handoff && handoff.email) || localStorage.getItem('flourish_email') || "").trim(); } catch(e){}
   if(!/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,24}$/i.test(prefillEmail)) prefillEmail = "";
-  // Visita que veio de um e-mail nosso (utm_source=email): o checkout leva src=em-<campanha> e o
-  // Sentinela conta a venda como e-mail (o sck continua sendo o timestamp do Stape, que casa com o quiz).
-  var fromEmail = '';
-  try {
-    var q0 = new URLSearchParams(location.search);
-    if (q0.get('utm_source') === 'email') { sessionStorage.setItem('ttf_from_email', (q0.get('utm_campaign') || 'ttf').slice(0, 30)); sessionStorage.removeItem('ttf_from_wa'); }
-    // Link do WhatsApp com ?go= (21/10/2026): mesma ideia, com src=wa-<campanha> (o Sentinela lê o canal no src)
-    if (q0.get('utm_source') === 'whatsapp') { sessionStorage.setItem('ttf_from_wa', (q0.get('utm_campaign') || 'ttf').slice(0, 30)); sessionStorage.removeItem('ttf_from_email'); }
-    fromEmail = sessionStorage.getItem('ttf_from_email') || '';
-  } catch (e) {}
-  var marcaOrigem = fromEmail ? 'em-' + fromEmail : '';
-  try { if (sessionStorage.getItem('ttf_from_wa')) marcaOrigem = 'wa-' + sessionStorage.getItem('ttf_from_wa'); } catch (e) {}
   // VSL aberta dentro do quiz narrado: a página carrega antes de a pessoa enviar o e-mail; o quiz avisa quando ele chega
   if (window.__ttfEmb) window.__embEmail = function (e) {
     e = String(e || '').trim();
@@ -815,8 +771,6 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
   };
   function addParam(url, k, v){ return url + (url.indexOf('?') === -1 ? '?' : '&') + k + '=' + encodeURIComponent(v); }
   function withPrefill(url){
-    var kE = 'src';
-    if (marcaOrigem && !new RegExp('[?&]' + kE + '=').test(url)) url = addParam(url, kE, marcaOrigem);
     if (!prefillEmail) return url;
     url = addParam(url, 'email', prefillEmail);
     // checkout da Digistore abre também com o primeiro nome do Lead (first_name), o mesmo nome do título da página
@@ -825,26 +779,17 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
     return nm ? addParam(url, 'first_name', nm) : url;
   }
   // Trava do checkout (04/12/2026): o botão só sai para o nosso produto da Digistore (772944, plano do botão), sem
-  // código de afiliado. Se um script de fora ou uma extensão trocou o link, volta o oficial e avisa o Nevian (link_tamper).
+  // código de afiliado. Se um script de fora ou uma extensão trocou o link, volta o oficial.
   // ponytail: pega quem reescreve o href; um script que troca a própria página inteira passa por cima de qualquer trava.
   function guard(b, amt){
-    var ok = seedLinks[amt], u = null;
-    try { u = new URL(b.href); } catch (e) {}
-    if (u && /(^|\.)checkout-ds24\.com$/.test(u.hostname) && u.pathname === '/product/772944' && u.searchParams.getAll('plan').join() === new URL(ok).searchParams.get('plan') && !u.searchParams.has('aff')) return b.href;
-    try { window.bt && window.bt('event', 'link_tamper', { to: u ? u.hostname + u.pathname + (u.searchParams.has('aff') ? '?aff' : '') : 'invalid' }); } catch (e) {}
-    var cid = u && u.searchParams.get('cid');
-    return b.href = /^[0-9a-f]{24}$/.test(cid || '') ? addParam(ok, 'cid', cid) : ok;
+    var ok = seedLinks[amt];
+    return b.href = ok;
   }
   $('seeds').innerHTML = ["27","47","77","100"].map(a =>
     '<div class="seed-block">'+
       '<a id="begin_checkout" class="seed-card" data-amt="'+a+'" href="'+seedLinks[a]+'"><img src="'+seedImgs[a]+'" alt="Seed of Faith - $'+a+'" width="900" height="900" loading="lazy"></a>'+
       '<a id="begin_checkout" class="seed-cta" data-amt="'+a+'" href="'+seedLinks[a]+'">This is the life I choose – $'+a+'</a>'+
     '</div>').join('');
-  // quem veio do e-mail ou do WhatsApp sem o e-mail salvo neste aparelho também leva a marca de origem
-  if (marcaOrigem) document.querySelectorAll('#seeds [data-amt]').forEach(function (el) {
-    var kE = 'src';
-    if (!new RegExp('[?&]' + kE + '=').test(el.href)) el.href = addParam(el.href, kE, marcaOrigem);
-  });
   if(prefillEmail){
     $('sendTo').textContent = '📩 Your Script will be delivered to ' + prefillEmail;
     $('sendTo').style.display = 'block';
@@ -862,11 +807,7 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
                          quiz_ms: window.__vslTime > 0 ? Math.round(window.__vslTime * 1000) : undefined });
       if(!prefillEmail || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      const t0 = Date.now();
-      (function go(){
-        if(/[?&](sck|cid)=/.test(b.href) || Date.now() - t0 >= 400) (window.__ttfEmb ? window.top : window).location.href = withPrefill(guard(b, amt));
-        else setTimeout(go, 20);
-      })();
+      (window.__ttfEmb ? window.top : window).location.href = withPrefill(guard(b, amt));
     });
   });
 
@@ -874,14 +815,11 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
   
   
   if (window.__ttfGo) (function () {
-    var alvo = document.querySelector('#seeds a.seed-cta[data-amt="' + window.__ttfGo + '"]'), t0 = Date.now();
+    var alvo = document.querySelector('#seeds a.seed-cta[data-amt="' + window.__ttfGo + '"]');
     function solta() { try { document.documentElement.className = document.documentElement.className.replace(/\s*\bttf-go\b/g, ''); } catch (e) {} }
     if (!alvo) return solta();
     setTimeout(solta, 6000);
-    (function espera() {
-      if (/[?&](sck|cid)=/.test(alvo.href) || Date.now() - t0 >= 2500) { try { alvo.click(); } catch (e) { solta(); } }
-      else setTimeout(espera, 60);
-    })();
+    try { alvo.click(); } catch (e) { solta(); }
   })();
   
 
@@ -1106,13 +1044,13 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
   @keyframes rvPulse { 0%,100% { box-shadow:0 0 0 rgba(243,195,78,0); } 50% { box-shadow:0 0 22px rgba(243,195,78,.55); } }
 </style>
 <script>
-/* Revelação das sementes: escondidas até o pitch (8:55 = 535 s) e abertas pelo tempo do VTurb. */
+/* Revelação das sementes: escondidas até o pitch (8:55 = 535 s) e abertas pelo tempo do player. */
 (function () {
   var qs = new URLSearchParams(location.search);
   var REVELA_EM = Number(qs.get('reveal_at')) || 535;   // "the four seeds below this message"
   var KEY = 'seed_revealed_v21';
   // ancora no bloco do player (como o original): esconde tudo que vem DEPOIS dele até o rodapé
-  var box = document.querySelector('vturb-smartplayer') || document.querySelector('.videobox');
+  var box = document.querySelector('.vs') || document.querySelector('.videobox');
   if (!box || !document.getElementById('seeds')) return;
   var bloco = box;
   while (bloco.parentElement && !bloco.parentElement.classList.contains('wrap')) bloco = bloco.parentElement;
@@ -1144,10 +1082,9 @@ window.__embSolta=function(){var h=window.__embHold;window.__embHold=null;(h||[]
   // já assistiu antes, ou link direto para a oferta aberta
   if (ja || qs.get('reveal') === '1' || qs.get('open') === '1') { revela('antes'); return; }
   escondidos.forEach(function (el) { el.classList.add('rv-hide'); });
-  // o controlador do VTurb chama isto a cada timeupdate
-  window.__vzSeedReveal = function (t) { if (t >= REVELA_EM) revela('tempo'); };
-  // à prova de falha: se o player do VTurb não aparecer em 30 s, mostra a oferta (nunca esconder para sempre)
-  setTimeout(function () { try { var sp = window.smartplayer; if (!(sp && sp.instances && sp.instances[0])) revela('sem_player'); } catch (e) { revela('sem_player'); } }, 30000);
+  // o player local chama isto a cada timeupdate
+  window.__vzSeedReveal = function (t) { if (t >= REVELA_EM) revela(t === Number.POSITIVE_INFINITY ? 'erro' : 'tempo'); };
+  if (window.__vslFailed) revela('erro');
 })();
 </script>
 

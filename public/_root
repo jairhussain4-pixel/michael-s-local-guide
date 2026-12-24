@@ -3,8 +3,6 @@
 <head><script>(function(){if(location.protocol!=='file:')return;function s(){if(document.getElementById('__site_host_notice'))return;var d=document.createElement('div');d.id='__site_host_notice';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0A0A0A;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';d.innerHTML='<div style="max-width:440px;text-align:center;line-height:1.55"><div style="font-size:20px;font-weight:600;margin-bottom:12px">Quase l&aacute;: seu site precisa estar publicado</div><div style="opacity:.85;font-size:15px">Abrir o arquivo direto no computador n&atilde;o funciona, &eacute; uma prote&ccedil;&atilde;o do navegador. Para ver seu site, publique esta pasta em qualquer hospedagem de sites.</div><div style="opacity:.7;font-size:13px;margin-top:14px">Jeito r&aacute;pido e gr&aacute;tis: acesse <b>app.netlify.com/drop</b> e arraste a pasta para a p&aacute;gina.</div></div>';(document.body||document.documentElement).appendChild(d);}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',s);}else{s();}setTimeout(s,400);})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Nevian Track -->
-<script async src="https://track.nevian.io/nv.js?w=67fb06a2"></script>
 <title>The Sacred Test — Seven minutes with God's Word, every morning</title>
 <meta name="description" content="Seven minutes with God's Word every morning: a daily reading of prayers, scriptures and declarations to read aloud.">
 <meta name="robots" content="noindex">
@@ -171,24 +169,18 @@
   <p>This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.</p>
 </footer>
 <script>
-  // leva as UTMs/fbclid do anúncio para o checkout de $27, e só elas: copiar o endereço inteiro deixava qualquer link
-  // com ?aff=<afiliado> entrar no checkout (04/12/2026)
-  var OK = 'https://checkout-ds24.com/product/772944?plan=1576043&hide_plans', TRACK = /^(utm_[a-z]+|fbclid|gclid|ttclid|src|sck)$/;
-  // o cid é o que o Nevian põe no link para casar a venda com o clique: fica, se tiver a forma dele
-  function buyUrl(u) {
-    var out = OK, cid = u && u.searchParams.get('cid');
-    new URLSearchParams(location.search).forEach(function (v, k) { if (TRACK.test(k)) out += '&' + k + '=' + encodeURIComponent(v); });
-    return out + (/^[0-9a-f]{24}$/.test(cid || '') ? '&cid=' + cid : '');
+  var OK = 'https://checkout-ds24.com/product/772944?plan=1576043&hide_plans';
+  function buyUrl() {
+    return OK;
   }
   function parse(h) { try { return new URL(h); } catch (e) { return null; } }
   document.querySelectorAll('a[data-buy]').forEach(function (a) {
-    a.href = buyUrl(parse(a.href));
+    a.href = buyUrl();
     // trava: na hora do clique o link tem que ser o nosso produto (772944, plano de $27) sem afiliado; senão volta o oficial
     a.addEventListener('click', function () {
       var u = parse(a.href);
       if (u && /(^|\.)checkout-ds24\.com$/.test(u.hostname) && u.pathname === '/product/772944' && u.searchParams.getAll('plan').join() === '1576043' && !u.searchParams.has('aff')) return;
-      try { window.bt && window.bt('event', 'link_tamper', { to: u ? u.hostname + u.pathname : 'invalid' }); } catch (e) {}
-      a.href = buyUrl(u);
+      a.href = buyUrl();
     });
   });
 </script>
